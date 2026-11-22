@@ -1,33 +1,34 @@
 import * as React from "react"
-import { CloudDownloadIcon, CloudUploadIcon } from "lucide-react"
+import {
+  CloudDownloadIcon,
+  CloudUploadIcon,
+  ExternalLinkIcon,
+} from "lucide-react"
 import { toast } from "sonner"
 
 import { useChatvoiceSettings } from "@/lib/chatvoice-context"
-import { exportConfigBackup } from "@/lib/chatvoice-config"
-import { getAllAssignments, clearAssignments } from "@/lib/assignments-db"
-import {
-  clearSoundEffectAudio,
-  getAllSoundEffectAudioBackup,
-} from "@/lib/sound-effects-db"
+import { clearAssignments } from "@/lib/assignments-db"
+import { clearSoundEffectAudio } from "@/lib/sound-effects-db"
+import { downloadChatvoiceBackup, PEEPOCHAT_IMPORT_URL } from "@/lib/sunset"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { SectionHeading } from "@/components/settings/settings-primitives"
+import peepochatIconSrc from "/branding/peepochat-appicon.png"
 
 export function BackupTab() {
   const { config, restoreBackup } = useChatvoiceSettings()
   const fileInputRef = React.useRef<HTMLInputElement | null>(null)
 
   const downloadBackup = async () => {
-    const assignments = await getAllAssignments()
-    const soundEffectAudio = await getAllSoundEffectAudioBackup()
-    const backup = exportConfigBackup(config, assignments, soundEffectAudio)
-    const blob = new Blob([backup], { type: "application/json" })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement("a")
-    link.href = url
-    link.download = `chatvoice-backup-${new Date().toISOString().slice(0, 10)}.json`
-    link.click()
-    URL.revokeObjectURL(url)
+    try {
+      await downloadChatvoiceBackup(config)
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? `Backup failed: ${error.message}`
+          : "Backup failed. Try again."
+      )
+    }
   }
 
   const handleRestoreBackup = async (
@@ -51,6 +52,27 @@ export function BackupTab() {
 
   return (
     <div className="space-y-6">
+      <div className="flex gap-3.5 rounded-xl border border-primary/25 bg-primary/8 p-4 text-sm">
+        <img src={peepochatIconSrc} alt="" className="size-10 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <p className="font-medium">Switching to Peepochat?</p>
+          <p className="mt-1 leading-relaxed text-pretty text-muted-foreground">
+            Export a backup below, then import it into Peepochat. Peepochat
+            walks you through the rest.
+          </p>
+          <Button asChild size="sm" variant="outline" className="mt-3">
+            <a
+              href={PEEPOCHAT_IMPORT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Import into Peepochat
+              <ExternalLinkIcon />
+            </a>
+          </Button>
+        </div>
+      </div>
+
       <SectionHeading
         title="Backups"
         description="Export a human-readable local backup, or restore a previous one."

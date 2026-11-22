@@ -17,6 +17,9 @@ import { AppHeader } from "@/components/app-header"
 import { OnboardingDialog } from "@/components/onboarding-dialog"
 import { SettingsDialog } from "@/components/settings-dialog"
 import { ChangelogDialog } from "@/components/changelog-dialog"
+import { SunsetBanner } from "@/components/sunset/sunset-banner"
+import { SunsetDialog } from "@/components/sunset/sunset-dialog"
+import { hasSeenSunsetNotice, markSunsetNoticeSeen } from "@/lib/sunset"
 import { ChatPage } from "@/pages/chat-page"
 import { CommandsPage } from "@/pages/commands-page"
 import { LandingPage } from "@/pages/landing-page"
@@ -25,9 +28,18 @@ function DashboardLayout() {
   const { ready, needsOnboarding, completeOnboarding } = useChatvoiceSettings()
   const [settingsOpen, setSettingsOpen] = React.useState(false)
   const [changelogOpen, setChangelogOpen] = React.useState(false)
+  const [sunsetOpen, setSunsetOpen] = React.useState(false)
+  const [sunsetBannerVisible, setSunsetBannerVisible] = React.useState(true)
 
   React.useEffect(() => {
     if (!ready || needsOnboarding) return
+
+    if (!hasSeenSunsetNotice()) {
+      setSunsetOpen(true)
+      markSunsetNoticeSeen()
+      markVersionSeen()
+      return
+    }
 
     if (hasNewVersion()) {
       toast("Chatvoice has been updated since your last visit!", {
@@ -52,6 +64,7 @@ function DashboardLayout() {
         open
         onComplete={() => {
           initLastSeenVersion()
+          markSunsetNoticeSeen()
           completeOnboarding()
         }}
       />
@@ -61,11 +74,18 @@ function DashboardLayout() {
   return (
     <div className="flex h-svh flex-col bg-background">
       <AppHeader onSettingsClick={() => setSettingsOpen(true)} />
+      {sunsetBannerVisible && (
+        <SunsetBanner
+          onLearnMore={() => setSunsetOpen(true)}
+          onDismiss={() => setSunsetBannerVisible(false)}
+        />
+      )}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <ChatPage />
       </div>
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
       <ChangelogDialog open={changelogOpen} onOpenChange={setChangelogOpen} />
+      <SunsetDialog open={sunsetOpen} onOpenChange={setSunsetOpen} />
     </div>
   )
 }

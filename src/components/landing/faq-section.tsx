@@ -17,7 +17,7 @@ const FAQ_ITEMS = [
   {
     question: "Do I need to login to use Chatvoice?",
     answer:
-      "No! Chatvoice connects to Twitch anonymously via IRC, meaning you can connect to any channel. All of your data, like settings and voice assignments are stored locally in your browser - and you can backup or restore them at any point via a JSON file.",
+      "No! Chatvoice connects to Twitch anonymously via IRC, meaning you can connect to any channel. All of your data, like settings and voice assignments are stored locally in your browser - and you can backup or restore them at any point via a JSON file. Peepochat is a full chat client, so it does ask you to sign in with Twitch.",
   },
   {
     question: "Why do you recommend Chrome or Edge?",

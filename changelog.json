@@ -1,5 +1,13 @@
 [
     {
+        "version": "1.3.0-1",
+        "date": "2026-11-22",
+        "items": [
+            "Chatvoice is merging into Peepochat.",
+            "Added the ability to easily transfer your settings over to Peepochat."
+        ]
+    },
+    {
         "version": "1.3.0",
         "date": "2026-09-22",
         "items": [

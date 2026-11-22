@@ -5,6 +5,8 @@ import { BrowserSupportSection } from "@/components/landing/browser-support-sect
 import { FaqSection } from "@/components/landing/faq-section"
 import { LandingFooter } from "@/components/landing/landing-footer"
 import { LandingHeader } from "@/components/landing/landing-header"
+import { MergeAnnouncement } from "@/components/landing/merge-announcement"
+import { MergeSection } from "@/components/landing/merge-section"
 import { VoiceAssignmentDemo } from "@/components/landing/voice-assignment-demo"
 import { cn } from "@/lib/utils"
 
@@ -20,6 +22,7 @@ export function LandingPage() {
 
       <main className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center px-4 pt-16 pb-16 sm:pt-20 md:pt-24">
         <div className="flex max-w-3xl flex-col items-center text-center">
+          <MergeAnnouncement className="mb-10 sm:mb-12" />
           <h1
             className={cn(
               "w-full max-w-[740px] font-syne text-4xl font-bold tracking-tight text-balance sm:text-5xl sm:text-nowrap md:text-6xl",
@@ -112,6 +115,8 @@ export function LandingPage() {
 
           <VoiceAssignmentDemo className="mt-10 w-full sm:mt-12" />
         </section>
+
+        <MergeSection className="mt-24 sm:mt-28 md:mt-32" />
 
         <FaqSection className="mt-24 sm:mt-28 md:mt-32" />
       </main>
