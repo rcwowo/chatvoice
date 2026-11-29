@@ -5,6 +5,7 @@ import {
   CircleAlertIcon,
   CircleCheckIcon,
   CloudUploadIcon,
+  ExternalLinkIcon,
   User,
   Users,
 } from "lucide-react"
@@ -17,6 +18,8 @@ import {
   type BrowserSupportTier,
 } from "@/lib/browser-support"
 import logoSrc from "/branding/logo.png"
+import peepochatIconSrc from "/branding/peepochat-appicon.png"
+import { PEEPOCHAT_URL } from "@/lib/sunset"
 import { useChatvoiceSettings } from "@/lib/chatvoice-context"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -146,6 +149,26 @@ export function OnboardingDialog({
 
       <div className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto p-4 sm:p-6">
         <div className="flex w-full max-w-md animate-in flex-col duration-500 fade-in slide-in-from-bottom-3">
+          <div className="mb-6 flex items-start gap-3 rounded-xl border border-primary/25 bg-primary/8 p-4 text-sm">
+            <img src={peepochatIconSrc} alt="" className="size-9 shrink-0" />
+            <div className="min-w-0 flex-1">
+              <p className="font-medium">Chatvoice is merging into Peepochat</p>
+              <p className="mt-0.5 text-pretty text-muted-foreground">
+                Chatvoice won't get any more updates. Peepochat reads chat aloud
+                too, and it's a full Twitch chat client.
+              </p>
+              <a
+                href={PEEPOCHAT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none dark:text-violet-300"
+              >
+                Use Peepochat instead
+                <ExternalLinkIcon className="size-3.5" />
+              </a>
+            </div>
+          </div>
+
           <div className="mb-6 flex w-full gap-2">
             {TRACKED_STEPS.map((s, i) => {
               const currentIndex = TRACKED_STEPS.indexOf(step)

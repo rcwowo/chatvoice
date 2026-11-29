@@ -6,6 +6,9 @@ Let your chat have a voice! Read Twitch chat messages aloud using your browser's
 
 </div>
 
+> [!WARNING]
+> This project has been merged into [Peepochat](https://github.com/rcwowo/peepochat) and will no longer be receiving feature updates.
+
 ## About this repo.
 
 This is the source code for my project that enables Twitch chat messages to be read aloud using the [Speech Synthesis API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) provided by most modern web browsers. Intended to be my own replacement for [Speechchat](https://speechchat.com).

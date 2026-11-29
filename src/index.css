@@ -147,3 +147,125 @@
     animation: none !important;
   }
 }
+
+@layer components {
+  .merge-slot {
+    --merge-icon: 2.75rem;
+    --merge-gap: 0.375rem;
+    --merge-peek: 1.38;
+    --merge-delay: 900ms;
+    --merge-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    position: relative;
+    flex-shrink: 0;
+    height: var(--merge-icon);
+    width: calc(var(--merge-icon) * var(--merge-peek));
+    animation: merge-slot 2000ms var(--merge-ease) var(--merge-delay) both;
+  }
+
+  .merge-chatvoice,
+  .merge-peepochat,
+  .merge-ripple {
+    position: absolute;
+    top: 0;
+    width: var(--merge-icon);
+    height: var(--merge-icon);
+  }
+
+  .merge-chatvoice {
+    left: 0;
+    z-index: 0;
+    transform-origin: 30% 70%;
+    transform: rotate(-14deg) scale(0.86);
+    filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.5));
+    animation: merge-chatvoice 2000ms var(--merge-ease) var(--merge-delay) both;
+  }
+
+  .merge-peepochat {
+    right: 0;
+    z-index: 2;
+    filter: drop-shadow(-4px 2px 6px rgb(0 0 0 / 0.65));
+    animation: merge-gulp 520ms cubic-bezier(0.34, 1.56, 0.64, 1)
+      calc(var(--merge-delay) + 620ms) both;
+  }
+
+  .merge-ripple {
+    right: 0;
+    z-index: 1;
+    border-radius: 28%;
+    box-shadow: 0 0 0 2px #5fbe5f;
+    opacity: 0;
+    animation: merge-ripple 700ms ease-out calc(var(--merge-delay) + 620ms)
+      forwards;
+  }
+
+  .merge-slot.is-static,
+  .merge-slot.is-static > * {
+    animation: none;
+  }
+
+  @keyframes merge-slot {
+    0% {
+      width: calc(var(--merge-icon) * 2 + var(--merge-gap));
+    }
+    35%,
+    62% {
+      width: var(--merge-icon);
+    }
+    100% {
+      width: calc(var(--merge-icon) * var(--merge-peek));
+    }
+  }
+
+  @keyframes merge-chatvoice {
+    0% {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+    18% {
+      opacity: 1;
+      transform: rotate(0deg) scale(0.94);
+    }
+    35%,
+    62% {
+      opacity: 0;
+      transform: rotate(0deg) scale(0.5);
+    }
+    72% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: rotate(-14deg) scale(0.86);
+    }
+  }
+
+  @keyframes merge-gulp {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.16);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes merge-ripple {
+    0% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .merge-slot,
+  .merge-slot > * {
+    animation: none;
+  }
+}
