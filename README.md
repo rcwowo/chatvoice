@@ -7,7 +7,7 @@ Let your chat have a voice! Read Twitch chat messages aloud using your browser's
 </div>
 
 > [!WARNING]
-> This project has been merged into [Peepochat](https://github.com/rcwowo/peepochat) and will no longer be receiving feature updates.
+> This project has been merged into [Peepochat](https://github.com/peepochatapp/web) and will no longer be receiving feature updates.
 
 ## About this repo.
 
